@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FreshFruit Market - Register</title>
+    <style>
+        
+        body {
+            font-family: Arial, sans-serif;
+           
+        }
+        .form-container {
+            width: 360px;
+            margin: 50px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px #ccc;
+            background-color: #e8f5e9;
+        }
+        h2 {
+            text-align: center;
+            color: #2e7d32;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+        }
+        button {
+            width: 100%;
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #2e7d32;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        button:hover {
+            background-color: #256628;
+        }
+        .error {
+            color: red;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+<div class="form-container">
+    <h2>🍓 FreshFruit Market Registration</h2>
+
+    <form name="fruitRegisterForm" method="post" onsubmit="return validateForm()">
+        {% csrf_token %}
+
+        <label>Name</label>
+        <input type="text" id="name" name="name">
+        <span class="error" id="nameError"></span>
+
+        <label>Contact No</label>
+        <input type="tel" id="contact" name="contact">
+        <span class="error" id="contactError"></span>
+
+        <label>Email</label>
+        <input type="email" id="email" name="email">
+        <span class="error" id="emailError"></span>
+
+        <label>Password</label>
+        <input type="password" id="password" name="password">
+        <span class="error" id="passwordError"></span>
+
+        <label>Address</label>
+        <textarea id="address" name="address" rows="3"></textarea>
+        <span class="error" id="addressError"></span>
+
+        <button type="submit">Register Now</button>
+    </form>
+
+    <p style="margin-top: 10px;">
+        Already have an account? 
+        <a href="">Login here</a>
+    </p>
+</div>
+
+<script>
+function validateForm() {
+    let valid = true;
+
+    let name = document.getElementById("name").value.trim();
+    let contact = document.getElementById("contact").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let password = document.getElementById("password").value.trim();
+    let address = document.getElementById("address").value.trim();
+
+    document.getElementById("nameError").innerHTML = "";
+    document.getElementById("contactError").innerHTML = "";
+    document.getElementById("emailError").innerHTML = "";
+    document.getElementById("passwordError").innerHTML = "";
+    document.getElementById("addressError").innerHTML = "";
+
+    if (name === "") {
+        document.getElementById("nameError").innerHTML = "Name is required";
+        valid = false;
+    }
+
+    if (contact === "") {
+        document.getElementById("contactError").innerHTML = "Contact number is required";
+        valid = false;
+    } else if (contact.length < 10) {
+        document.getElementById("contactError").innerHTML = "Contact number must be at least 10 digits";
+        valid = false;
+    }
+
+    let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    if (email === "") {
+        document.getElementById("emailError").innerHTML = "Email is required";
+        valid = false;
+    } else if (!email.match(emailPattern)) {
+        document.getElementById("emailError").innerHTML = "Enter a valid email";
+        valid = false;
+    }
+
+    if (password === "") {
+        document.getElementById("passwordError").innerHTML = "Password is required";
+        valid = false;
+    } else if (password.length < 6) {
+        document.getElementById("passwordError").innerHTML = "Password must be at least 6 characters";
+        valid = false;
+    }
+
+    if (address === "") {
+        document.getElementById("addressError").innerHTML = "Address is required";
+        valid = false;
+    }
+
+    return valid;
+}
+</script>
+
+</body>
+</html>
